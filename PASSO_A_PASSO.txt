@@ -1,0 +1,53 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WISDOM — Gerar o .exe com GitHub Actions
+  (sem instalar nada no seu computador)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 1 — Criar conta gratuita no GitHub
+  → Acesse: https://github.com
+  → Clique em "Sign up" e crie sua conta
+
+──────────────────────────────────────────────────
+PASSO 2 — Criar um repositório novo
+  → Após entrar, clique no "+" no canto superior direito
+  → "New repository"
+  → Nome: wisdom-escola
+  → Deixe como "Private" (privado)
+  → Clique em "Create repository"
+
+──────────────────────────────────────────────────
+PASSO 3 — Subir os arquivos
+  → Na página do repositório criado, clique em:
+    "uploading an existing file"
+  → Arraste TODOS os arquivos e pastas desta pasta ZIP
+    para a área de upload
+  → IMPORTANTE: suba também a pasta .github/workflows/
+    (pode precisar criar manualmente — veja passo 3b)
+  → Clique em "Commit changes"
+
+  PASSO 3b — Criar a pasta .github/workflows/ manualmente:
+  → No repositório, clique em "Add file" → "Create new file"
+  → No nome do arquivo digite:
+      .github/workflows/build.yml
+  → Cole o conteúdo do arquivo build.yml desta pasta
+  → Clique em "Commit changes"
+
+──────────────────────────────────────────────────
+PASSO 4 — Rodar o build
+  → Clique na aba "Actions" no menu do repositório
+  → Clique em "Gerar WISDOM.exe" na lista à esquerda
+  → Clique no botão "Run workflow" → "Run workflow"
+  → Aguarde ~5 minutos (barra verde = concluído ✅)
+
+──────────────────────────────────────────────────
+PASSO 5 — Baixar o .exe
+  → Clique no build concluído (ícone ✅ verde)
+  → Role até a seção "Artifacts"
+  → Clique em "WISDOM-instalador-windows"
+  → Baixa um .zip com o instalador dentro
+  → Extraia e execute o .exe — pronto! 🎉
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Dúvidas? O GitHub Actions é gratuito para
+  repositórios privados (2.000 min/mês).
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
