@@ -1,0 +1,15 @@
+{
+  "name": "wisdom-central-atendimento",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Central de atendimento por voz da Wisdom — teste com Claude (Anthropic)",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "coletar": "node --env-file-if-exists=.env scripts/coletar-sites.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

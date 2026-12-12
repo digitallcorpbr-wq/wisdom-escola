@@ -1,0 +1,4 @@
+node_modules/
+.env
+dados/*.jsonl
+conhecimento/base.json

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do teste — Central de Atendimento</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f5f6fa; color: #1d2233; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    .sub { color: #5b6275; margin: 0 0 20px; font-size: 0.9rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #dde1ea; border-radius: 12px; padding: 14px; }
+    .card .rotulo { font-size: 0.8rem; color: #5b6275; }
+    .card .valor { font-size: 1.6rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 20px; border-radius: 12px; overflow: hidden; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eef0f5; vertical-align: top; }
+    th { background: #f0f2f7; }
+    .nota { font-size: 0.8rem; color: #5b6275; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Painel do teste</h1>
+  <p class="sub" id="sub">Carregando…</p>
+  <div class="cards" id="cards"></div>
+  <table>
+    <thead><tr><th>Quando</th><th>Nome</th><th>Contato</th><th>Curso</th><th>Temperatura</th><th>Resumo</th></tr></thead>
+    <tbody id="leads"></tbody>
+  </table>
+  <p class="nota">Custos são ESTIMATIVAS calculadas com os preços do arquivo .env. O valor oficial é o do console da Anthropic.
+    Os dados ficam só neste computador, na pasta dados/.</p>
+  <script>
+    const usd = (v) => "US$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    async function atualizar() {
+      const d = await (await fetch("/api/painel")).json();
+      document.getElementById("sub").textContent =
+        d.modo === "demo" ? "Modo demonstração (sem custo)" : `Modelo: ${d.modelo} · limite diário ${usd(d.custo.limiteDiarioUSD)}`;
+      const porConversa = d.conversas ? d.custo.estimadoTotalUSD / d.conversas : 0;
+      const porLead = d.leads ? d.custo.estimadoTotalUSD / d.leads : 0;
+      const itens = [
+        ["Conversas", d.conversas],
+        ["Leads registrados", d.leads],
+        ["Leads quentes", d.leadsQuentes],
+        ["Links de matrícula enviados", d.linksMatriculaEnviados],
+        ["Encaminhados a humano", d.encaminhamentosHumano],
+        ["Conversas que viraram lead", d.taxaLead.toLocaleString("pt-BR") + "%"],
+        ["Custo estimado hoje", usd(d.custo.estimadoHojeUSD)],
+        ["Custo estimado total", usd(d.custo.estimadoTotalUSD)],
+        ["Custo médio por conversa", usd(porConversa)],
+        ["Custo médio por lead", usd(porLead)],
+      ];
+      document.getElementById("cards").innerHTML = itens
+        .map(([r, v]) => `<div class="card"><div class="rotulo">${r}</div><div class="valor">${v}</div></div>`)
+        .join("");
+      document.getElementById("leads").innerHTML = d.ultimosLeads
+        .map((l) => `<tr><td>${esc(new Date(l.quando).toLocaleString("pt-BR"))}</td><td>${esc(l.nome)}</td><td>${esc([l.telefone, l.email].filter(Boolean).join(" · "))}</td><td>${esc(l.curso_interesse)}</td><td>${esc(l.temperatura)}</td><td>${esc(l.resumo)}</td></tr>`)
+        .join("") || `<tr><td colspan="6">Nenhum lead ainda.</td></tr>`;
+    }
+    atualizar();
+    setInterval(atualizar, 10000);
+  </script>
+</body>
+</html>

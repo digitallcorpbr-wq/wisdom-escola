@@ -1,0 +1,82 @@
+:root {
+  --fundo: #f5f6fa;
+  --cartao: #ffffff;
+  --texto: #1d2233;
+  --suave: #5b6275;
+  --marca: #1f4fd1;
+  --marca-escura: #163a9c;
+  --cliente: #e7edff;
+  --borda: #dde1ea;
+  --alerta: #b4361f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+.central {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+}
+header h1 { margin: 0; font-size: 1.4rem; }
+.modo { margin: 4px 0 0; font-size: 0.85rem; color: var(--suave); }
+.modo.demo { color: var(--alerta); }
+.conversa {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 300px;
+}
+.fala { max-width: 85%; padding: 10px 14px; border-radius: 14px; line-height: 1.45; white-space: pre-wrap; }
+.fala.assistente { background: #f0f2f7; align-self: flex-start; }
+.fala.cliente { background: var(--cliente); align-self: flex-end; }
+.fala.status { align-self: center; font-size: 0.8rem; color: var(--suave); background: none; padding: 2px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.acoes a {
+  background: var(--marca);
+  color: #fff;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.controles { display: flex; flex-direction: column; gap: 10px; }
+.microfone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  padding: 18px;
+  border: none;
+  border-radius: 14px;
+  background: var(--marca);
+  color: #fff;
+  cursor: pointer;
+}
+.microfone:hover { background: var(--marca-escura); }
+.microfone.ouvindo { background: #c62f2f; animation: pulsar 1.2s infinite; }
+.microfone.falando { background: #2c7a4b; }
+.microfone:disabled { opacity: 0.6; cursor: wait; }
+@keyframes pulsar { 50% { opacity: 0.75; } }
+.opcao { font-size: 0.9rem; color: var(--suave); }
+.form-texto { display: flex; gap: 8px; }
+.form-texto input { flex: 1; padding: 10px; border: 1px solid var(--borda); border-radius: 10px; font-size: 1rem; }
+.form-texto button { padding: 10px 16px; border: 1px solid var(--marca); background: #fff; color: var(--marca); border-radius: 10px; cursor: pointer; }
+.ajustes { font-size: 0.9rem; color: var(--suave); }
+.ajustes label { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.ajustes select { flex: 1; }
+.dica, .aviso { font-size: 0.78rem; color: var(--suave); margin: 4px 0 0; }

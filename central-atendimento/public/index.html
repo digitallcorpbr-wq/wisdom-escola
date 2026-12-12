@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central de Atendimento — Wisdom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="central">
+    <header>
+      <h1 id="titulo">Central de Atendimento</h1>
+      <p id="modo" class="modo"></p>
+    </header>
+
+    <section id="conversa" class="conversa" aria-live="polite"></section>
+
+    <div id="acoes" class="acoes"></div>
+
+    <section class="controles">
+      <button id="microfone" class="microfone" type="button" aria-label="Falar">
+        <span class="icone" aria-hidden="true">🎙️</span>
+        <span id="rotuloMic">Toque para falar</span>
+      </button>
+      <label class="opcao"><input type="checkbox" id="continua"> Conversa contínua (mãos livres)</label>
+      <form id="formTexto" class="form-texto">
+        <input id="texto" type="text" placeholder="Ou digite aqui…" autocomplete="off">
+        <button type="submit">Enviar</button>
+      </form>
+      <details class="ajustes">
+        <summary>Ajustes de voz</summary>
+        <label>Voz <select id="voz"></select></label>
+        <label>Velocidade <input id="velocidade" type="range" min="0.8" max="1.4" step="0.05" value="1.05"></label>
+        <p class="dica">As vozes "Natural" (Microsoft Edge) ou "Google português do Brasil" (Chrome) soam melhor.</p>
+      </details>
+      <p class="aviso">Atendimento feito por assistente virtual com inteligência artificial. Seus dados só são anotados com a sua autorização.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
