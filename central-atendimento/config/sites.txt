@@ -1,4 +1,4 @@
 # Coloque aqui, um por linha, os endereços dos SITES PÚBLICOS do grupo.
 # Só conteúdo público entra na base. Linhas com # são ignoradas.
-# Exemplo:
-# https://www.seusite.com.br
+# O site de vendas é INTERNO e não deve entrar aqui.
+https://matriculas.digitallcorp.com
